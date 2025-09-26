@@ -10,8 +10,8 @@ export default function BlogGrid({ activeFilter, searchQuery }: BlogGridProps) {
   const blogPosts = [
     {
       id: 1,
-      title: "Blog post title",
-      excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
+      title: "Design In The Age",
+      excerpt: "Dans ce blog, nous explorons comment les designers peuvent s'adapter à l'ère de l'intelligence artificielle.",
       category: "UI/UX Design",
       author: "Design Team",
       date: "Jan 15, 2025",
@@ -20,8 +20,8 @@ export default function BlogGrid({ activeFilter, searchQuery }: BlogGridProps) {
     },
     {
       id: 2,
-      title: "Blog post title",
-      excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      title: "Optimiser son Frontend",
+      excerpt: "Découvrez comment améliorer la performance et l'accessibilité de vos applications React et JavaScript.",
       category: "Frontend",
       author: "Dev Team",
       date: "Jan 12, 2025",
@@ -30,8 +30,8 @@ export default function BlogGrid({ activeFilter, searchQuery }: BlogGridProps) {
     },
     {
       id: 3,
-      title: "Blog post title",
-      excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+      title: "UX et Recherche Cognitive",
+      excerpt: "Ce blog présente des études et analyses sur l'expérience utilisateur moderne",
       category: "Cognitive",
       author: "Research Team",
       date: "Jan 10, 2025",
@@ -40,16 +40,20 @@ export default function BlogGrid({ activeFilter, searchQuery }: BlogGridProps) {
     }
   ];
 
-  // Filter posts 
+  // Filtrer les posts par filtre et recherche sur tout le contenu
   const filteredPosts = blogPosts.filter(post => {
     const matchesFilter = activeFilter === 'all' || 
       post.category.toLowerCase().includes(activeFilter.replace('-', ' ')) ||
       post.tags.some(tag => tag.toLowerCase().includes(activeFilter.replace('-', ' ')));
-    
-    const matchesSearch = searchQuery === '' ||
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+    // Recherche sur titre, extrait, catégorie, tags et auteur
+    const search = searchQuery.toLowerCase();
+    const matchesSearch = search === '' ||
+      post.title.toLowerCase().includes(search) ||
+      post.excerpt.toLowerCase().includes(search) ||
+      post.category.toLowerCase().includes(search) ||
+      post.author.toLowerCase().includes(search) ||
+      post.tags.some(tag => tag.toLowerCase().includes(search));
 
     return matchesFilter && matchesSearch;
   });
